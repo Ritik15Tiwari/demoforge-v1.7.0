@@ -1,0 +1,46 @@
+{
+  "name": "demoforge",
+  "version": "1.7.0",
+  "description": "Preview any embed, widget, ad unit or script on a real web page, then share it as a clean link with an optional expiry date.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "demo",
+    "mockup",
+    "embed",
+    "widget",
+    "adtech",
+    "playwright",
+    "web-snapshot",
+    "cloudflare-pages",
+    "preview",
+    "sales-tools"
+  ],
+  "scripts": {
+    "test:e2e": "node test/e2e.chromium.mjs && node test/mychrome.e2e.chromium.mjs && node test/separate-removals.e2e.chromium.mjs && node test/picker-two-instances.e2e.chromium.mjs",
+    "setup": "npx playwright install chromium",
+    "start": "node server.js",
+    "check": "for f in server snapshot inpage cloudflare registry deploy assets mychrome snippet selector picker guard; do node --check $f.js || exit 1; done",
+    "test": "for f in test/*.test.mjs; do node $f || exit 1; done"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "express": "^4.19.2",
+    "playwright": "^1.48.0"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ritik15Tiwari/demoforge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ritik15Tiwari/demoforge/issues"
+  },
+  "homepage": "https://github.com/Ritik15Tiwari/demoforge#readme"
+}

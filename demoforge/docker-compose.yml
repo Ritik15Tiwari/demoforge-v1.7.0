@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    init: true
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /app/data
+    shm_size: "1gb"            # Chrome crashes with Docker's tiny default shared memory
+    volumes:
+      - ./output:/app/output   # generated demos
+      - ./data:/app/data       # deployed-links list + saved copies (needed for expiry and renew): back this up
+    expose:
+      - "3000"
+
+  caddy:                       # automatic HTTPS
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+    depends_on:
+      - app
+
+volumes:
+  caddy_data:

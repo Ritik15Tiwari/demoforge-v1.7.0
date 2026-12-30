@@ -1,0 +1,4 @@
+# Replace with your real domain (its DNS A record must point to this server's IP)
+demo.yourcompany.com {
+    reverse_proxy app:3000
+}

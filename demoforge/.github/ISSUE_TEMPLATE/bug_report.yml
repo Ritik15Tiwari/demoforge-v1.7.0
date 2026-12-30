@@ -1,0 +1,22 @@
+name: Bug report
+description: Something did not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: What did you expect instead? }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes: { label: Page URL (if public), placeholder: https://example.com/article }
+  - type: input
+    id: selector
+    attributes: { label: Selector or placement used }
+  - type: textarea
+    id: log
+    attributes: { label: Log lines shown under the result, render: text }
+  - type: input
+    id: env
+    attributes: { label: Node version, OS and browser, placeholder: Node 22, Windows 11, Chrome }
+  - type: markdown
+    attributes: { value: "Please remove tokens and private URLs before posting." }
