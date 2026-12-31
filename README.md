@@ -1,3 +1,4 @@
+
 # DemoForge
 
 **Preview any embed, widget, ad unit or script on a real web page, then share it as a clean link that can expire on its own.**
@@ -9,8 +10,11 @@ No more "Save Page As → open in VS Code → delete ads → paste snippet" rout
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Playwright](https://img.shields.io/badge/built%20with-Playwright-45ba4b)
+![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
 
 <img src="docs/img/create-light.png" alt="DemoForge, create screen" width="860">
+
+[Features](#features) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Publishing links](#publishing-links-cloudflare-pages) · [Docs](#documentation) · [Contributing](#contributing)
 
 </div>
 
@@ -58,7 +62,11 @@ It is built for people who need to show how something *looks on a real site* bef
 <td><img src="docs/img/create-dark.png" alt="Dark theme"><br><sub>Link name, expiry and dark theme.</sub></td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/img/deployed-links-light.png" alt="Deployed links"><br><sub>Every published link with deploy date, expiry, status and actions.</sub></td>
+<td><img src="docs/img/deployed-links-light.png" alt="Deployed links"><br><sub>Every published link with deploy date, expiry, status and actions.</sub></td>
+<td><img src="docs/img/picker-light.png" alt="Element picker"><br><sub>Pick the embed position and remove clutter, with separate Desktop and Mobile tabs.</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/img/preview-mobile-light.png" alt="Mobile preview"><br><sub>Real phone capture with a mobile preview.</sub></td>
 </tr>
 </table>
 
@@ -78,7 +86,7 @@ npm start
 Open <http://localhost:3000>, then:
 
 1. Paste the **page URL**.
-2. Choose **where the embed goes** (dropdown, selector, or **🎯 Pick on page**).
+2. Choose **where the embed goes** (dropdown, selector, or **Pick on page**).
 3. Paste your **embed code** (HTML + `<script>`).
 4. Click **Generate demo** and check the desktop and mobile preview (or **Open in phone window**).
 5. Click **Deploy to Cloudflare**, set the **link name** and **expiry** in the panel, and share the link.
@@ -114,7 +122,7 @@ h2, h3[2]                      comma = alternatives, first one that matches wins
 
 ### Removing elements
 
-Click **🗑 Pick elements to remove**, hover (the highlight turns red), click, then **Remove this element**. Selectors are collected one per line in *Remove elements from the page* and can be typed by hand too. Add `[all]` to remove every match (`.promo[all]`). In separate desktop and mobile mode the picker window has a **Desktop page** and a **Mobile page** tab (each a real capture of that device) and each page has its own list: the desktop list only affects the desktop page, the mobile list only the mobile page. Picked the wrong element? Use **↩ Undo** in the side panel.
+Click **Pick elements to remove**, hover (the highlight turns red), click, then **Remove this element**. Selectors are collected one per line in *Remove elements from the page* and can be typed by hand too. Add `[all]` to remove every match (`.promo[all]`). In separate desktop and mobile mode the picker window has a **Desktop page** and a **Mobile page** tab (each a real capture of that device) and each page has its own list: the desktop list only affects the desktop page, the mobile list only the mobile page. Picked the wrong element? Use **↩ Undo** in the side panel.
 
 Placement can be **Before it**, **After it**, **Inside it, at the start** or **Inside it, at the end**. Full reference: [docs/selectors.md](docs/selectors.md).
 
@@ -149,6 +157,7 @@ All settings live in `.env` (see [.env.example](.env.example)).
 | `PUBLIC_URL` | Base URL used for share links when hosted behind a domain. |
 | `OUTPUT_KEEP_HOURS` | Hours before generated demos in `output/` are deleted (default `24`). |
 | `CHROME_PATH`, `CHROME_DEBUG_PORT` | Optional: Chrome location and debugging port (default `9222`) for *My own Chrome*. |
+| `REPO_URL` | Repository URL for the footer links (defaults to `package.json`). |
 | `DATA_DIR` | Where the deployed-links list and saved site copies live (default `./data`). |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | Enables Cloudflare Pages publishing. |
 | `NETLIFY_TOKEN`, `VERCEL_TOKEN`, `VERCEL_TEAM_ID` | Optional one-click hosts. |
@@ -198,6 +207,26 @@ This tool copies the appearance of third-party web pages. Use it for **honest pr
 - Respect the terms of the sites you capture and the rights of their owners.
 - Do not use demos to collect credentials, payments or personal data, or to pass off a mock-up as the real site.
 - Published demo pages are marked `noindex` so search engines skip them, and the expiry option exists so mock-ups do not stay online forever. Prefer short expiries.
+
+## Documentation
+
+| Guide | What is in it |
+|---|---|
+| [User guide](docs/user-guide.md) | Step by step: create, pick, preview, deploy and manage links |
+| [Selectors](docs/selectors.md) | Full selector syntax with examples |
+| [Cloudflare links](docs/cloudflare-links.md) | How naming, expiry, renewal and clean-up work |
+| [Self-hosting](docs/self-hosting.md) | Docker and VPS setup for a team |
+| [Architecture](docs/architecture.md) | File map and design decisions |
+| [Troubleshooting and FAQ](docs/troubleshooting.md) | Blocked sites, empty pages, limits and fixes |
+
+## Roadmap
+
+- Saved presets for common publisher layouts
+- Bulk deploy of several demos at once
+- Export a demo as a single zip
+- Optional login for team use
+
+Ideas are welcome: open a [feature request](https://github.com/Ritik15Tiwari/demoforge/issues/new/choose).
 
 ## Contributing
 
