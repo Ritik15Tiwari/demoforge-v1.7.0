@@ -40,6 +40,13 @@ const PUBLIC_URL = process.env.PUBLIC_URL || '';
 
 const SNIPPET_TEMPLATE = templateFromEnv(process.env.SNIPPET_TEMPLATE);
 
+const REPO_URL = (() => {
+  if (process.env.REPO_URL) return String(process.env.REPO_URL).replace(/\/+$/, '');
+  try {
+    const pkg = JSON.parse(fs.readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+    return String((pkg.repository && pkg.repository.url) || '').replace(/^git\+/, '').replace(/\.git$/, '');
+  } catch (e) { return ''; }
+})();
 const app = express();
 app.set('trust proxy', true);
 app.use(express.json({ limit: '80mb' }));  // large because a saved page can be uploaded
@@ -82,7 +89,7 @@ const guardedEarly = (fn) => async (req, res) => {
     res.json(await fn(req));
   } catch (e) { if (!e.status) console.error(e); res.status(e.status || 500).json({ error: String(e.message || e).split('\n')[0] }); }
 };
-app.get('/api/config', (req, res) => res.json({ ...available(), needsKey: !!ACCESS_KEY, minDays: MIN_DAYS, maxDays: MAX_DAYS, videoTemplate: SNIPPET_TEMPLATE, keepHours: Number(process.env.OUTPUT_KEEP_HOURS) || 24 }));
+app.get('/api/config', (req, res) => res.json({ repoUrl: REPO_URL, ...available(), needsKey: !!ACCESS_KEY, minDays: MIN_DAYS, maxDays: MAX_DAYS, videoTemplate: SNIPPET_TEMPLATE, keepHours: Number(process.env.OUTPUT_KEEP_HOURS) || 24 }));
 
 // The preview iframe must NOT share an origin with this tool, otherwise a player that looks at
 // window.parent (floating / sticky players do) would inject itself into the tool's own page.

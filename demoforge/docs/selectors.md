@@ -32,7 +32,7 @@ The **Selector** box accepts normal CSS selectors plus a few conveniences taken 
 
 ## Pick on page
 
-Click **🎯 Pick on page** to open a cleaned copy of the page. Hover to highlight, click to choose. Use **Bigger (parent)** or **Smaller** to move up or down the tree, choose **Before** or **After**, then **Use this position**. The selector box is filled in for you and can be edited by hand. In *Separate desktop + mobile* mode, use **Pick on mobile page** for the phone layout.
+Click **Pick on page** to open a cleaned copy of the page. Hover to highlight, click to choose. Use **Bigger (parent)** or **Smaller** to move up or down the tree, choose **Before** or **After**, then **Use this position**. The selector box is filled in for you and can be edited by hand. In *Separate desktop + mobile* mode, use **Pick on mobile page** for the phone layout.
 
 ## When nothing matches
 
@@ -49,4 +49,4 @@ The **Remove elements from the page** box takes the same selector syntax, one pe
 | `.promo[all]` | **Every** `.promo` on the page |
 | `#popup` | The element with that id |
 
-Indexes are counted on the original page, before your embed is inserted, so they always match DevTools and the picker. An element that contains the embed position, and the page `<body>`, are never removed (a warning appears in the log). A line that matches nothing is reported in the log and ignored. Use **🗑 Pick elements to remove** to fill the list by clicking.
+Indexes are counted on the original page, before your embed is inserted, so they always match DevTools and the picker. An element that contains the embed position, and the page `<body>`, are never removed (a warning appears in the log). A line that matches nothing is reported in the log and ignored. Use **Pick elements to remove** to fill the list by clicking.

@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+- Refreshed UI: new header with underline tabs, intro strip, calmer cards, accent-blue primary action, tuned light and dark themes.
+- Footer links (GitHub, Docs, Issues, License) follow `REPO_URL` or `package.json`.
+- New docs: user guide, troubleshooting and FAQ; README gains a docs index and roadmap.
+
 ## 1.7.0
 - **Renamed to DemoForge.**
 - **Desktop and mobile picker instances.** With separate pages, *Pick on page* and *Pick elements to remove* open one window with a Desktop tab and a Mobile tab, each a real capture of that device with its own selection, placement and removed list.

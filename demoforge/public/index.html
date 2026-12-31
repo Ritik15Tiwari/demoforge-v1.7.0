@@ -16,19 +16,19 @@
 </script>
 <style>
   :root{
-    --bg:#eceff5;--panel:#ffffff;--field:#f5f7fb;--ink:#10162b;--muted:#5b6482;--line:#d9deea;--line2:#e9ecf4;
-    --accent:#e5484d;--accent-soft:rgba(229,72,77,.12);
-    --btn:#10162b;--btn-ink:#ffffff;
-    --ok:#0f7a4f;--ok-bg:#dff5ea;--warn:#a85d00;--warn-bg:#fdeccb;--err:#c62828;--err-bg:#fde3e3;--off:#5b6482;--off-bg:#e6e9f2;
-    --shadow:0 1px 2px rgba(16,22,43,.06),0 8px 24px -12px rgba(16,22,43,.18);
-    --radius:14px;
+    --bg:#f5f6f8;--panel:#ffffff;--field:#f9fafb;--ink:#12161d;--muted:#5d6676;--line:#dfe3ea;--line2:#eceff4;
+    --accent:#2f54d6;--accent-ink:#ffffff;--accent-soft:rgba(47,84,214,.10);
+    --btn:#12161d;--btn-ink:#ffffff;
+    --ok:#0b7a4b;--ok-bg:#def4e8;--warn:#9a5a00;--warn-bg:#fdeccb;--err:#c0262d;--err-bg:#fde4e4;--off:#5d6676;--off-bg:#e9ecf1;
+    --shadow:0 1px 0 rgba(18,22,29,.03),0 1px 3px rgba(18,22,29,.06);
+    --radius:12px;--r-sm:8px;
   }
   :root[data-theme=dark]{
-    --bg:#090d18;--panel:#111729;--field:#0b1020;--ink:#e8ecf7;--muted:#97a1bd;--line:#252d45;--line2:#1b2237;
-    --accent:#ff6b70;--accent-soft:rgba(255,107,112,.16);
-    --btn:#e8ecf7;--btn-ink:#0b1020;
-    --ok:#4ade9b;--ok-bg:rgba(74,222,155,.14);--warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--err:#ff8a8a;--err-bg:rgba(255,138,138,.14);--off:#97a1bd;--off-bg:#1b2237;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+    --bg:#0c0f14;--panel:#141922;--field:#0f131a;--ink:#e7eaf0;--muted:#9099a8;--line:#262d3a;--line2:#1b212c;
+    --accent:#7d96ff;--accent-ink:#0c0f14;--accent-soft:rgba(125,150,255,.14);
+    --btn:#e7eaf0;--btn-ink:#0c0f14;
+    --ok:#4ade9b;--ok-bg:rgba(74,222,155,.13);--warn:#fbbf24;--warn-bg:rgba(251,191,36,.13);--err:#ff8f8f;--err-bg:rgba(255,143,143,.13);--off:#9099a8;--off-bg:#1b212c;
+    --shadow:0 1px 0 rgba(255,255,255,.02),0 1px 3px rgba(0,0,0,.5);
   }
   *{box-sizing:border-box}
   html{color-scheme:light}
@@ -181,7 +181,7 @@
   .mbar #pickNote{font-size:12px;line-height:1.35;max-height:2.7em;overflow:hidden}
   .devtabs{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
   .devtabs button{border:0;border-radius:0;background:transparent;color:var(--muted);padding:6px 12px;box-shadow:none}
-  .devtabs button.on{background:var(--accent-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
+  .devtabs button.on{background:var(--accent-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
   .devtabs .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-left:6px;vertical-align:middle}
   .rmside{flex:0 0 260px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
   .rmside .rmcount{font-size:12px;font-weight:650;padding:8px 10px;border-bottom:1px solid var(--line)}
@@ -211,6 +211,89 @@
   .rmbox textarea{min-height:74px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
   .mfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
   @media(max-width:600px){.modal{padding:0}.mbox{height:100dvh;border-radius:0;width:100%}.mbox.small{height:auto;border-radius:var(--radius) var(--radius) 0 0;align-self:flex-end}}
+  /* ---------- v1.8 polish ---------- */
+  body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14.5px;font-feature-settings:"cv11","ss01"}
+  .top{background:color-mix(in srgb,var(--panel) 86%,transparent)}
+  .top-in{padding:0 20px;height:56px;max-width:1120px}
+  .brand{font-weight:700;font-size:16px;gap:9px}
+  .mark{width:26px;height:26px;border-radius:7px;background:var(--accent);color:var(--accent-ink)}
+  .mark svg{width:11px;height:11px}
+  .nav{margin-left:20px;height:100%;gap:2px}
+  .nav button{border-radius:0;height:100%;padding:0 12px;box-shadow:none;position:relative;font-weight:600;font-size:14px}
+  .nav button:hover{background:transparent}
+  .nav button[aria-selected=true]{background:transparent;box-shadow:none;color:var(--ink)}
+  .nav button[aria-selected=true]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--accent);border-radius:2px 2px 0 0}
+  .count{background:var(--accent-soft);color:var(--accent);font-size:12px}
+  #theme{width:34px;height:34px;border-radius:var(--r-sm)}
+  .wrap{max-width:1120px;padding:32px 20px 72px}
+
+  a{color:var(--accent)}
+  .scrub.done{padding:0;margin:8px 0 4px;background:var(--line);color:inherit}
+  #result,#viewList{scroll-margin-top:72px}
+  .hero{max-width:760px;margin:4px 0 26px}
+  h1{font-size:30px;line-height:1.15;letter-spacing:-.025em;font-weight:720;margin:0 0 10px}
+  .lead{font-size:16px;margin:0 0 20px;max-width:58ch}
+  .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+  .flow li{padding:12px 16px;display:grid;gap:1px;position:relative}
+  .flow li+li{border-left:1px solid var(--line)}
+  .flow li+li::before{content:"";position:absolute;left:-6px;top:50%;width:10px;height:10px;background:var(--panel);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
+  .flow b{font-size:14px;font-weight:650}
+  .flow span{font-size:13px;color:var(--muted)}
+  @media(max-width:680px){.flow{grid-template-columns:1fr}.flow li+li{border-left:0;border-top:1px solid var(--line)}.flow li+li::before{display:none}h1{font-size:25px}}
+
+  .card{padding:28px 30px;border-radius:var(--radius)}
+  @media(max-width:680px){.card{padding:18px}}
+  .step{grid-template-columns:32px 1fr;gap:18px;padding:26px 0;position:relative}
+  .step:first-child{padding-top:0}
+  .num{width:28px;height:28px;background:var(--accent-soft);color:var(--accent);box-shadow:none;font-weight:700}
+  .step h2{font-size:17px;font-weight:680;margin:3px 0 14px;letter-spacing:-.01em}
+  label{font-weight:600;font-size:13.5px;margin:16px 0 6px}
+  input[type=text],input[type=url],input[type=password],input[type=number],select,textarea{border-radius:var(--r-sm);padding:10px 12px;transition:border-color .12s,box-shadow .12s}
+  input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--muted) 45%,var(--line))}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  button{border-radius:var(--r-sm);padding:10px 16px;font-weight:600;transition:background-color .12s,box-shadow .12s,filter .12s}
+  button.sec{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line),0 1px 0 rgba(18,22,29,.04)}
+  button.sec:hover:not(:disabled){background:var(--field);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--muted) 40%,var(--line))}
+  #go{background:var(--accent);color:var(--accent-ink);padding:13px;font-size:15.5px;margin-top:6px;box-shadow:0 1px 2px rgba(47,84,214,.35)}
+  .help{border-radius:var(--r-sm)}
+  details{border-top:1px solid var(--line2);padding-top:16px;margin-top:6px}
+  summary{color:var(--ink)}
+  .seg{border-radius:var(--r-sm)}
+  .seg button,.tabs button{border-radius:6px}
+  .seg button[aria-pressed=true],.tabs button.on{background:var(--ink);color:var(--panel)}
+  .chips button{border-radius:99px}
+
+  .deploy{border-radius:var(--radius);background:var(--field);padding:18px}
+  .deploy .dt{font-size:15px}
+  .frame{border-radius:var(--radius);box-shadow:0 12px 32px -16px rgba(18,22,29,.35)}
+  .link a{font-weight:550}
+  .tbl th{font-size:12.5px;background:var(--field)}
+  .tbl th:first-child{border-top-left-radius:8px}.tbl th:last-child{border-top-right-radius:8px}
+  .pill{font-size:12.5px;padding:2px 10px 2px 8px}
+  .tag{border-radius:5px}
+  .modal{backdrop-filter:blur(3px);background:rgba(8,11,17,.6)}
+  .mbox{box-shadow:0 24px 80px -20px rgba(0,0,0,.6)}
+  .mhead{padding:10px 16px}
+  .devtabs{border-radius:var(--r-sm)}
+  .mbar .acts label,.mbar .modes{border-radius:var(--r-sm)}
+  .mbar .danger{border-radius:var(--r-sm)}
+  /* ---------- v1.8.1 ---------- */
+  #dGo,#deployBtn{background:var(--accent);color:var(--accent-ink)}
+  .rhead{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:14px}
+  .okdot{width:22px;height:22px;border-radius:50%;background:var(--ok-bg);position:relative}
+  .okdot::after{content:"";position:absolute;left:7px;top:4px;width:5px;height:10px;border:solid var(--ok);border-width:0 2px 2px 0;transform:rotate(40deg)}
+  .link{padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--field);margin:8px 0}
+  .link a{font-weight:550;color:var(--accent);text-decoration:none}
+  .link a:hover{text-decoration:underline}
+  .link button{padding:6px 12px;font-size:13px}
+  .tabs button{display:inline-flex;align-items:center;gap:6px}
+  .foot{border-top:1px solid var(--line);background:var(--panel);margin-top:24px}
+  .foot-in{max-width:1120px;margin:0 auto;padding:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+  .foot-links{display:flex;gap:18px}
+  .foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ink)}
+  .wrap{padding-bottom:40px}
+  .flow{max-width:none}
+  .hero{max-width:none}.lead{max-width:62ch}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -235,8 +318,15 @@
 
 <!-- ====================== CREATE ====================== -->
 <section id="viewCreate">
-  <h1>Create a demo</h1>
-  <p class="lead">Paste a web page, choose where your embed goes, and get a clean preview with a link you can share.</p>
+  <div class="hero">
+    <h1>Put your player on any publisher page</h1>
+    <p class="lead">Paste a page, choose where your embed goes, and get a clean preview with a link you can share.</p>
+    <ol class="flow" aria-label="How it works">
+      <li><b>Publisher page</b><span>Captured as desktop and phone</span></li>
+      <li><b>Your embed</b><span>Placed where you point</span></li>
+      <li><b>Shareable link</b><span>Deployed to Cloudflare Pages</span></li>
+    </ol>
+  </div>
 
   <div class="card">
 
@@ -285,7 +375,7 @@
 
         <div class="lblrow">
           <label for="selector">Selector <small>(type it like in JS, or pick it on the page)</small></label>
-          <button type="button" class="sec" id="pickBtn">🎯 Pick on page</button>
+          <button type="button" class="sec" id="pickBtn">Pick on page</button>
         </div>
         <input type="text" id="selector" class="mono" value="h1" spellcheck="false" autocomplete="off">
         <div class="help">
@@ -308,7 +398,7 @@
         <div class="rmbox">
           <div class="lblrow">
             <label for="removeSel"><span id="rmLabelD">Remove elements from the page</span> <small>(optional: ads, banners, anything in the way, one per line)</small></label>
-            <button type="button" class="sec" id="rmBtn">🗑 Pick elements to remove</button>
+            <button type="button" class="sec" id="rmBtn">Pick elements to remove</button>
           </div>
           <textarea id="removeSel" spellcheck="false" placeholder=".sticky-banner&#10;#newsletter-popup&#10;.sidebar .promo[all]"></textarea>
           <div class="hint">Same syntax as the selector. Add <code>[all]</code> to remove every match (<code>.promo[all]</code>). Use <b>Pick elements to remove</b> to click them instead of typing.</div>
@@ -317,12 +407,12 @@
         <div id="mobSelWrap" class="hide">
           <div class="lblrow">
             <label for="mobileSelector">Mobile selector <small>(optional, if the mobile site uses different markup)</small></label>
-            <button type="button" class="sec" id="pickBtnM">🎯 Pick on mobile page</button>
+            <button type="button" class="sec" id="pickBtnM">Pick on mobile page</button>
           </div>
           <input type="text" id="mobileSelector" class="mono" placeholder="leave empty to use the same selector" spellcheck="false">
           <div class="lblrow" style="margin-top:12px">
             <label for="removeSelMobile">Remove on the mobile page <small>(its own list: the desktop list above is not used on mobile)</small></label>
-            <button type="button" class="sec" id="rmBtnM">🗑 Pick elements to remove (mobile)</button>
+            <button type="button" class="sec" id="rmBtnM">Pick elements to remove (mobile)</button>
           </div>
           <textarea id="removeSelMobile" spellcheck="false" placeholder="only elements that exist on the mobile page"></textarea>
         </div>
@@ -390,7 +480,7 @@
   </div>
 
   <div id="result" class="card hide">
-    <strong>Demo ready ✅</strong>
+    <div class="rhead"><span class="okdot" aria-hidden="true"></span><strong>Demo ready</strong></div>
     <div id="links"></div>
     <div id="notes" class="notes"></div>
 
@@ -426,11 +516,11 @@
     </div>
 
     <div class="tabs">
-      <button id="tD" class="on">🖥 Desktop preview</button>
-      <button id="tM">📱 Mobile preview</button>
-      <button id="tR" class="sec">↻ Reload</button>
-      <button id="tO" class="sec">↗ Open in new tab</button>
-      <button id="tP" class="sec" title="Opens a phone-sized Chrome window on this computer">📱 Open in phone window</button>
+      <button id="tD" class="on">Desktop preview</button>
+      <button id="tM">Mobile preview</button>
+      <button id="tR" class="sec">Reload</button>
+      <button id="tO" class="sec">Open in new tab</button>
+      <button id="tP" class="sec" title="Opens a phone-sized Chrome window on this computer">Open in phone window</button>
     </div>
     <div class="frame" id="frame"><iframe id="pv" title="Demo preview" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <div class="hint" id="pvHint" style="margin-top:6px"></div>
@@ -452,7 +542,7 @@
       <span class="stat" id="listStat"></span>
       <span class="grow"></span>
       <button type="button" class="sec" id="lSweep" title="Delete expired links from Cloudflare now">Clean up expired</button>
-      <button type="button" class="sec" id="lRefresh">↻ Refresh</button>
+      <button type="button" class="sec" id="lRefresh">Refresh</button>
     </div>
     <div id="listErr" class="err" style="margin:0 0 10px"></div>
     <div id="listBody"></div>
@@ -461,17 +551,24 @@
 
 </main>
 
+<footer class="foot">
+  <div class="foot-in">
+    <span><b>DemoForge</b> &nbsp;Build publisher demos with your own player and share them as a link.</span>
+    <span class="foot-links" id="footLinks"><a data-repo="" href="https://github.com/Ritik15Tiwari/demoforge" target="_blank" rel="noopener noreferrer">GitHub</a><a data-repo="#readme" href="https://github.com/Ritik15Tiwari/demoforge#readme" target="_blank" rel="noopener noreferrer">Docs</a><a data-repo="/issues" href="https://github.com/Ritik15Tiwari/demoforge/issues" target="_blank" rel="noopener noreferrer">Report an issue</a><a data-repo="/blob/HEAD/LICENSE" href="https://github.com/Ritik15Tiwari/demoforge/blob/HEAD/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></span>
+  </div>
+</footer>
+
 <!-- ====================== picker modal ====================== -->
 <div id="pickModal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
   <div class="mbox">
     <div class="mhead">
       <b id="pickTitle">Pick where the embed goes</b>
       <span class="devtabs hide" id="pkTabs" role="tablist" aria-label="Which page to work on">
-        <button type="button" id="pkTabD" class="on" role="tab" aria-selected="true">🖥 Desktop page</button>
-        <button type="button" id="pkTabM" role="tab" aria-selected="false">📱 Mobile page</button>
+        <button type="button" id="pkTabD" class="on" role="tab" aria-selected="true">Desktop page</button>
+        <button type="button" id="pkTabM" role="tab" aria-selected="false">Mobile page</button>
       </span>
       <span class="hint grow" id="pickHint" style="flex:1;text-align:right">Hover over the page, then click an element.</span>
-      <button type="button" class="sec" id="pickClose">✕ Close</button>
+      <button type="button" class="sec" id="pickClose">Close</button>
     </div>
     <div class="mstage">
       <div class="view">
@@ -494,7 +591,7 @@
       <div class="acts">
         <span class="modes" role="radiogroup" aria-label="What to do with the clicked element">
           <label><input type="radio" name="pmode" value="place" checked> ▶ Place embed</label>
-          <label class="rm"><input type="radio" name="pmode" value="remove"> 🗑 Remove element</label>
+          <label class="rm"><input type="radio" name="pmode" value="remove"> Remove element</label>
         </span>
         <span class="acts" id="placeRadios" style="gap:8px">
           <label><input type="radio" name="ppos" value="before"> Before this element</label>
@@ -504,7 +601,7 @@
         <button type="button" class="sec" id="pChild" disabled title="Go back to the smaller element">↓ Smaller</button>
         <span class="grow"></span>
         <button type="button" id="pUse" disabled>Use this position</button>
-        <button type="button" class="danger hide" id="pRemove" disabled>🗑 Remove this element</button>
+        <button type="button" class="danger hide" id="pRemove" disabled>Remove this element</button>
         <button type="button" class="hide" id="pDone">Done</button>
       </div>
       <div class="hint" id="pickNote"></div>
@@ -764,6 +861,7 @@ try { if (localStorage.getItem('snipMode') === 'tag') setSnipMode('tag'); } catc
 
 /* ---------------- one-click deploy ---------------- */
 fetch('/api/config').then((r) => r.json()).then((c) => {
+  if (c.repoUrl) document.querySelectorAll('#footLinks a[data-repo]').forEach((a) => { a.href = c.repoUrl + a.dataset.repo; });
   CFG = { ...CFG, ...c };
   $('keepH').textContent = c.keepHours || 24;
   tagPreview();
@@ -787,7 +885,7 @@ async function deployCloudflare() {
   btn.disabled = true; btn.textContent = 'Deploying… (usually 20–90 sec)';
   try {
     const d = await api('/api/deploy', { method: 'POST', body: JSON.stringify({ id: res.id, provider: 'cloudflare', title: typed, expiryDays: v.days }) });
-    const done = el('div', { class: 'done' }, el('b', {}, 'Live ✅  '),
+    const done = el('div', { class: 'done' }, el('b', {}, 'Live  '),
       d.expiresAt ? `Expires ${fmtDate(d.expiresAt)}` : 'No expiry');
     $('deployed').prepend(done);
     const L = d.links || { main: d.url };
@@ -898,7 +996,7 @@ function pkRenderRemoved() {
   $('rmCount').textContent = 'Removed on the ' + devName(pkDev) + ' page: ' + list.length;
   if (!list.length) { box.append(el('div', { class: 'rmempty' }, 'Nothing removed yet. Click an element, then "Remove this element". Picked the wrong one? Press ↩ Undo here.')); return; }
   list.forEach((r) => {
-    box.append(el('span', { class: 'chip', title: r.label }, el('span', {}, '🗑 ' + r.text),
+    box.append(el('span', { class: 'chip', title: r.label }, el('span', {}, '' + r.text),
       el('button', { type: 'button', class: 'sec', onclick: () => pkUndo(r) }, '↩ Undo')));
   });
   box.scrollTop = box.scrollHeight;                        // newest at the bottom, in view
@@ -915,7 +1013,7 @@ function pkTitles() {
   $('pickTitle').textContent = (rm ? 'Remove elements' : 'Pick the embed position') + who;
   $('pickHint').textContent = rm ? 'Click what you want to take out of the ' + (two ? devName(pkDev) + ' ' : '') + 'demo.' : 'Hover over the page, then click an element.';
   $('pUse').textContent = two ? 'Use for ' + devName(pkDev) : 'Use this position';
-  $('pRemove').textContent = '🗑 Remove this element';
+  $('pRemove').textContent = 'Remove this element';
   $('pDone').classList.toggle('hide', !(rm || two));
   $('pDone').textContent = 'Done';
   $('pkTabD').querySelector('.dot')?.remove(); $('pkTabM').querySelector('.dot')?.remove();
@@ -982,7 +1080,7 @@ $('pUse').onclick = () => {
   }
   pkTitles();
   const other = pkDev === 'd' ? 'm' : 'd';
-  $('pickNote').textContent = '✅ Saved for the ' + devName(pkDev) + ' page: ' + txt + '. ' + (pk[other].saved ? 'Press Done when finished.' : 'Now switch to the ' + devName(other) + ' tab to choose its position (or press Done to use the same selector there).');
+  $('pickNote').textContent = 'Saved for the ' + devName(pkDev) + ' page: ' + txt + '. ' + (pk[other].saved ? 'Press Done when finished.' : 'Now switch to the ' + devName(other) + ' tab to choose its position (or press Done to use the same selector there).');
 };
 
 function pkOver(dev, text, isErr) {
@@ -1056,7 +1154,7 @@ $('rmBtnM').onclick = () => openPick('m', 'remove');
 async function myChromeStatus() {
   try {
     const d = await api('/api/my-chrome');
-    $('myChromeState').textContent = d.open ? '✅ Chrome is open and ready' : d.screen ? 'Not open yet' : '❌ This computer has no screen (tool runs on a server)';
+    $('myChromeState').textContent = d.open ? 'Chrome is open and ready' : d.screen ? 'Not open yet' : '❌ This computer has no screen (tool runs on a server)';
     return d;
   } catch (e) { $('myChromeState').textContent = '❌ ' + e.message; }
 }
